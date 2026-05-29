@@ -1,0 +1,269 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #page1, #page2 {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem; background: #0a0a0f;
+    position: relative; overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+  }
+  #page2 { display: none; }
+
+  .stars { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; border-radius: 50%; background: white; opacity: 0.3;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 0.6; transform: scale(1.2); }
+  }
+
+  .hearts { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .heart {
+    position: absolute; color: rgba(255,182,193,0.15);
+    font-size: 22px; animation: drift 8s linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; } 90% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 2rem; text-align: center;
+  }
+
+  .ice-cream-emoji {
+    font-size: 72px; animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .question {
+    font-size: 30px; font-weight: 700; color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.01em; line-height: 1.4;
+    text-shadow: 0 0 30px rgba(255,182,193,0.4);
+  }
+  .question span { color: #ffb6d9; }
+
+  .subtitle {
+    font-size: 14px; color: rgba(255,255,255,0.35);
+    font-family: 'Quicksand', sans-serif; font-weight: 500;
+    margin-top: -1rem;
+  }
+
+  .btns { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+
+  .btn-pink {
+    padding: 13px 44px;
+    font-size: 17px; font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.03em;
+    background: #ff6eb4; color: #fff;
+    border: none; border-radius: 14px; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 18px rgba(255,110,180,0.35);
+    min-width: 130px;
+  }
+  .btn-pink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(255,110,180,0.55);
+    background: #ff5aab;
+  }
+  .btn-pink:active { transform: scale(0.97); }
+
+  .btn-no-float {
+    padding: 13px 44px;
+    font-size: 17px; font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.03em;
+    background: #ff6eb4; color: #fff;
+    border: none; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255,110,180,0.35);
+    min-width: 130px; position: fixed; z-index: 9999;
+    display: none;
+  }
+
+  .p2-title {
+    font-size: 22px; font-weight: 700; color: #ffb6d9;
+    font-family: 'Quicksand', sans-serif;
+  }
+  .p2-question {
+    font-size: 17px; font-weight: 600; color: rgba(255,255,255,0.7);
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 12px; width: 100%; max-width: 540px; margin-top: 0.5rem;
+  }
+
+  .flavor-card {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,182,193,0.15);
+    border-radius: 16px; padding: 18px 10px; cursor: pointer;
+    transition: all 0.2s; display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.8);
+    font-family: 'Quicksand', sans-serif; text-align: center;
+  }
+  .flavor-card:hover, .flavor-card.selected {
+    background: rgba(255,110,180,0.15); border-color: #ff6eb4;
+    color: #ffb6d9; transform: translateY(-2px);
+  }
+  .flavor-card .icon { font-size: 32px; }
+  .flavor-card .name { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+
+  .sparkle {
+    position: absolute; pointer-events: none; font-size: 18px;
+    animation: sparkleAnim 1s ease-out forwards; z-index: 100;
+  }
+  @keyframes sparkleAnim {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.5) translateY(-40px) rotate(30deg); opacity: 0; }
+  }
+</style>
+
+<div id="page1">
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="content">
+    <div class="ice-cream-emoji">🍦</div>
+    <div class="question">Đi ăn kem không<span> iemmmm ?</span> 🌙</div>
+    <p class="subtitle">Anh đang đợi câu trả lời của iemmm...</p>
+    <div class="btns">
+      <button class="btn-pink" onclick="goPage2()">Có ạ 🥰</button>
+      <div id="noBtnWrap">
+        <button class="btn-pink" id="noBtnStatic">Không 😐</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn-no-float" id="noBtn">Không 😐</button>
+
+<div id="page2">
+  <div class="stars" id="stars2"></div>
+  <div class="hearts" id="hearts2"></div>
+  <div class="content">
+    <div class="ice-cream-emoji">🍨</div>
+    <p class="p2-title">Anh biết iemmm sẽ chọn mà =))) 💕</p>
+    <p class="p2-question">Iemmm muốn ăn kem vị gì?</p>
+    <div class="flavors-grid">
+      <div class="flavor-card" onclick="selectFlavor(this,'Dâu tây','🍓')"><div class="icon">🍓</div><div class="name">Dâu tây</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Socola đen','🍫')"><div class="icon">🍫</div><div class="name">Socola đen</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Matcha','🍵')"><div class="icon">🍵</div><div class="name">Matcha</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Vani','🤍')"><div class="icon">🤍</div><div class="name">Vani</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Xoài','🥭')"><div class="icon">🥭</div><div class="name">Xoài</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Việt quất','🫐')"><div class="icon">🫐</div><div class="name">Việt quất</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Bạc hà','🌿')"><div class="icon">🌿</div><div class="name">Bạc hà</div></div>
+      <div class="flavor-card" onclick="selectFlavor(this,'Cookies & Cream','🍪')"><div class="icon">🍪</div><div class="name">Cookies & Cream</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TG_TOKEN = '8691636924:AAERrq89FqJsUulVUmBBybnhRAxNy4XUVYw';
+const TG_CHAT  = '8299262443';
+
+function sendTelegram(text) {
+  fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: TG_CHAT, text: text })
+  });
+}
+
+function makeStars(id, n) {
+  const c = document.getElementById(id); if (!c) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'); s.className = 'star';
+    s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = Math.random()*3+'s';
+    s.style.animationDuration = (2+Math.random()*3)+'s';
+    const sz = (1+Math.random()*3)+'px'; s.style.width = s.style.height = sz;
+    c.appendChild(s);
+  }
+}
+function makeHearts(id, n) {
+  const c = document.getElementById(id); if (!c) return;
+  const em = ['♥','✦','✧','·','°'];
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('div'); h.className = 'heart';
+    h.textContent = em[Math.floor(Math.random()*em.length)];
+    h.style.left = Math.random()*100+'%';
+    h.style.animationDelay = Math.random()*8+'s';
+    h.style.animationDuration = (6+Math.random()*6)+'s';
+    c.appendChild(h);
+  }
+}
+makeStars('stars',60); makeHearts('hearts',12);
+
+const noBtn = document.getElementById('noBtn');
+const noBtnStatic = document.getElementById('noBtnStatic');
+let activated = false;
+
+function activateFloating() {
+  if (activated) return; activated = true;
+  const rect = noBtnStatic.getBoundingClientRect();
+  noBtn.style.left = rect.left+'px'; noBtn.style.top = rect.top+'px';
+  noBtn.style.display = 'block';
+  noBtnStatic.style.visibility = 'hidden';
+}
+
+document.getElementById('page1').addEventListener('mousemove', function(e) {
+  activateFloating();
+  const rect = noBtn.getBoundingClientRect();
+  const cx = rect.left+rect.width/2, cy = rect.top+rect.height/2;
+  const dx = e.clientX-cx, dy = e.clientY-cy;
+  if (Math.sqrt(dx*dx+dy*dy) < 130) {
+    const angle = Math.atan2(dy,dx);
+    const btnW = noBtn.offsetWidth||130, btnH = noBtn.offsetHeight||46;
+    let nx = parseFloat(noBtn.style.left) - Math.cos(angle)*160;
+    let ny = parseFloat(noBtn.style.top)  - Math.sin(angle)*160;
+    nx = Math.max(10, Math.min(window.innerWidth-btnW-10, nx));
+    ny = Math.max(10, Math.min(window.innerHeight-btnH-10, ny));
+    noBtn.style.left = nx+'px'; noBtn.style.top = ny+'px';
+  }
+});
+
+function goPage2() {
+  sendTelegram('🍦 Cô ấy đã đồng ý đi ăn kem với anh rồi! 🥰');
+  document.getElementById('page1').style.display = 'none';
+  noBtn.style.display = 'none';
+  const p2 = document.getElementById('page2');
+  p2.style.display = 'flex';
+  makeStars('stars2',60); makeHearts('hearts2',12);
+}
+
+let lastFlavor = '';
+function selectFlavor(el, name, icon) {
+  document.querySelectorAll('.flavor-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  if (name !== lastFlavor) {
+    lastFlavor = name;
+    sendTelegram('🍨 Cô ấy muốn ăn kem vị: ' + icon + ' ' + name);
+  }
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      const sp = document.createElement('div'); sp.className = 'sparkle';
+      sp.textContent = ['✨','💕','🌸','⭐'][Math.floor(Math.random()*4)];
+      sp.style.left = (Math.random()*80+10)+'%';
+      sp.style.top  = (Math.random()*60+20)+'%';
+      document.getElementById('page2').appendChild(sp);
+      setTimeout(() => sp.remove(), 1000);
+    }, i*80);
+  }
+}
+</script>
